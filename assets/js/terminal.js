@@ -340,14 +340,30 @@
     const group = document.createElement('div');
     group.className = 'terminal-file terminal-experience';
     output.append(group);
-    function company(name, url, last = false) {
+    function company(name, url, logoUrl, last = false) {
       const link = document.createElement('a');
       link.href = url;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
-      const heading = document.createElement('strong');
-      heading.textContent = name;
-      link.append(heading);
+      const logo = document.createElement('img');
+      logo.className = 'terminal-company-logo';
+      logo.src = logoUrl;
+      logo.alt = name;
+      logo.loading = 'lazy';
+      const isOzonTech = logoUrl.endsWith('ozon-tech.svg');
+      const logoHeight = isOzonTech ? 29 : 18;
+      const logoWidth = isOzonTech ? 133 : 92;
+      logo.style.height = `${logoHeight}px`;
+      logo.style.width = 'auto';
+      logo.style.objectFit = 'contain';
+      const monochromeLogo = document.createElement('span');
+      monochromeLogo.className = 'terminal-company-logo-monochrome';
+      monochromeLogo.setAttribute('role', 'img');
+      monochromeLogo.setAttribute('aria-label', name);
+      monochromeLogo.style.setProperty('--company-logo-mask', `url(\"${logoUrl}\")`);
+      monochromeLogo.style.width = `${logoWidth}px`;
+      monochromeLogo.style.height = `${logoHeight}px`;
+      link.append(logo, monochromeLogo);
       const row = experienceLine('', false, last ? '└─' : '├─');
       row.parentElement.classList.add('terminal-experience-company');
       row.append(link);
@@ -366,13 +382,13 @@
       row.append(branch, content);
       return content;
     }
-    const tenure = company('Ozon {ech', 'http://ozon.tech/');
+    const tenure = company('Ozon Tech', 'https://ozon.tech/', '/images/companies/ozon-tech.svg');
     experienceLine('', false, '│');
     experienceLine('Senior QA Automation / Старший инженер по автоматизации тестирования', true, '│  └─');
     const period = experienceLine('', false, '│');
     period.setAttribute('aria-live', 'off');
     experienceLine('', false, '│');
-    const biocadTenure = company('BIOCAD', 'https://biocad.ru/', true);
+    const biocadTenure = company('BIOCAD', 'https://biocad.ru/', '/images/companies/biocad.png', true);
     biocadTenure.textContent = formatCompanyTenure(new Date('2022-02-14T00:00:00+03:00'), new Date('2026-06-30T00:00:00+03:00'));
     experienceLine('', false, '   │');
     const jobs = [

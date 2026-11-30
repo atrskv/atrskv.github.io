@@ -148,6 +148,14 @@ html.dark .visitor-terminal .terminal-lights i:nth-child(3) { background: #a6e3a
 .visitor-terminal .terminal-experience-row { display: grid; grid-template-columns: 5ch minmax(0, 1fr); column-gap: 1ch; }
 .visitor-terminal .terminal-experience-row > :first-child { color: var(--terminal-muted); }
 .visitor-terminal .terminal-experience-company, .visitor-terminal .terminal-experience-tenure { grid-template-columns: 2ch minmax(0, 1fr); }
+.visitor-terminal .terminal-experience-company { align-items: center; min-height: 31px; }
+.visitor-terminal .terminal-experience-company a { display: flex; align-items: center; gap: 0; height: 31px; }
+.visitor-terminal .terminal-experience-company img.terminal-company-logo { display: block; width: auto; height: 18px; object-fit: contain; object-position: left center; }
+.visitor-terminal .terminal-experience-company img.terminal-company-logo[src$="ozon-tech.svg"] { height: 29px; }
+.visitor-terminal .terminal-company-logo-monochrome { display: none; flex: 0 0 auto; height: 18px; width: 92px; background-color: var(--terminal-ink); -webkit-mask-image: var(--company-logo-mask); mask-image: var(--company-logo-mask); mask-mode: alpha; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-position: left center; mask-position: left center; -webkit-mask-size: contain; mask-size: contain; }
+html.dark .visitor-terminal .terminal-experience-company img.terminal-company-logo { display: none; }
+html.dark .visitor-terminal .terminal-company-logo-monochrome { display: block; }
+html.dark .visitor-terminal .terminal-experience-company .terminal-company-logo-monochrome[aria-label="Ozon Tech"] { height: 29px; width: 133px; }
 .visitor-terminal .terminal-experience-tenure > :last-child { display: block; color: var(--terminal-ink); font-style: italic; }
 .visitor-terminal .terminal-card { margin: var(--terminal-command-gap) 0; white-space: normal; }
 .visitor-terminal .terminal-card a { display: block; width: fit-content; max-width: 100%; }
